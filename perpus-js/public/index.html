@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daftar Buku · Perpustakaan</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav-wrap">
+        <a class="brand" href="/">Perpustakaan<span>Data</span></a>
+        <nav aria-label="Navigasi utama">
+            <a class="active" href="/">Buku</a>
+            <a href="/peminjaman.html">Peminjaman</a>
+        </nav>
+    </div>
+</header>
+<main class="container page">
+    <div class="page-heading">
+        <div><p class="eyebrow">SISTEM INFORMASI PERPUSTAKAAN · NODE.JS API</p><h1>Daftar Buku</h1></div>
+    </div>
+    <div id="pesan" aria-live="polite"></div>
+    <section class="toolbar">
+        <form id="form-cari" class="search-form">
+            <label class="sr-only" for="input-cari">Cari judul atau pengarang</label>
+            <input id="input-cari" placeholder="Cari judul atau pengarang">
+            <button class="button button-muted" type="submit">Cari</button>
+        </form>
+        <button id="btn-tambah" class="button button-primary" type="button">+ Tambah Buku</button>
+    </section>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>ID</th><th>Judul</th><th>Pengarang</th><th>Penerbit</th><th>Tahun</th><th>Stok</th><th>Aksi</th></tr></thead>
+            <tbody id="daftar-buku"><tr><td class="empty" colspan="7">Memuat data...</td></tr></tbody>
+        </table>
+    </div>
+</main>
+<footer class="site-footer"><div class="container">Materi CRUD · Node.js + Express · MariaDB</div></footer>
+<dialog id="book-modal" class="modal">
+    <form id="form-buku" class="modal-content">
+        <div class="modal-heading">
+            <div><p class="eyebrow">DATA BUKU</p><h2 id="judul-modal">Tambah Buku</h2></div>
+            <button id="btn-tutup" class="icon-button" type="button" aria-label="Tutup">×</button>
+        </div>
+        <div id="pesan-modal" aria-live="polite"></div>
+        <div class="form-grid">
+            <label>ID Buku<input name="id_buku" maxlength="4" placeholder="B008" required><small>Format Bxxx, contoh B008.</small></label>
+            <label>Judul<input name="judul" maxlength="100" required></label>
+            <label>Pengarang<input name="pengarang" maxlength="50" required></label>
+            <label>Penerbit<input name="penerbit" maxlength="50"></label>
+            <label>Tahun Terbit<input type="number" name="tahun_terbit" min="0" max="9999"></label>
+            <label>Stok<input type="number" name="stok" value="0" min="0" required></label>
+        </div>
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Simpan</button>
+            <button id="btn-batal" class="button button-muted" type="button">Batal</button>
+        </div>
+    </form>
+</dialog>
+<script type="module" src="/js/buku.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% set title = "Terjadi Kesalahan" %}
+{% block content %}
+<div class="alert alert-danger">{{ message }}</div>
+<a class="button button-muted" href="{{ url_for('buku.index') }}">Kembali ke daftar buku</a>
+{% endblock %}

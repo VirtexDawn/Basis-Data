@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% set title = "Edit Buku" if editing else "Tambah Buku" %}
+{% block content %}
+<section class="form-card">
+    {% if errors %}
+    <div class="alert alert-danger"><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>
+    {% endif %}
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-grid">
+            <label>ID Buku
+                <input name="id_buku" value="{{ book.id_buku }}" maxlength="4" placeholder="B008" required {{ 'readonly' if editing else '' }}>
+                {% if not editing %}<small>Format Bxxx, contoh B008.</small>{% endif %}
+            </label>
+            <label>Judul<input name="judul" value="{{ book.judul }}" maxlength="100" required></label>
+            <label>Pengarang<input name="pengarang" value="{{ book.pengarang }}" maxlength="50" required></label>
+            <label>Penerbit<input name="penerbit" value="{{ book.penerbit }}" maxlength="50"></label>
+            <label>Tahun Terbit<input type="number" name="tahun_terbit" value="{{ book.tahun_terbit }}" min="0" max="9999"></label>
+            <label>Stok<input type="number" name="stok" value="{{ book.stok or '0' }}" min="0" required></label>
+        </div>
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Simpan</button>
+            <a class="button button-muted" href="{{ url_for('buku.index') }}">Batal</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

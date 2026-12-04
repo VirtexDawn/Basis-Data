@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% set title = "Data Peminjaman" %}
+{% block content %}
+<section class="form-card compact-card">
+    <h2>Catat Peminjaman Baru</h2>
+    {% if not members or not books %}<p class="muted">Pastikan tersedia anggota dan buku dengan stok sebelum mencatat peminjaman.</p>{% endif %}
+    <form method="post" action="{{ url_for('peminjaman.tambah') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-grid form-grid-loan">
+            <label>Anggota
+                <select name="id_anggota" required>
+                    <option value="">Pilih anggota</option>
+                    {% for member in members %}<option value="{{ member.id_anggota }}">{{ member.id_anggota }} · {{ member.nama }}</option>{% endfor %}
+                </select>
+            </label>
+            <label>Buku
+                <select name="id_buku" required>
+                    <option value="">Pilih buku</option>
+                    {% for book in books %}<option value="{{ book.id_buku }}">{{ book.judul }} (stok {{ book.stok }})</option>{% endfor %}
+                </select>
+            </label>
+            <label>Tanggal Pinjam<input type="date" name="tgl_pinjam" value="{{ today }}" required></label>
+            <div class="align-end"><button class="button button-primary" type="submit" {{ 'disabled' if not members or not books else '' }}>Pinjam Buku</button></div>
+        </div>
+    </form>
+</section>
+<section class="section-heading">
+    <h2>Riwayat Transaksi</h2>
+    <form method="get" class="filter-form">
+        <label for="status">Status</label>
+        <select id="status" name="status" onchange="this.form.submit()">
+            <option value="">Semua</option>
+            <option value="dipinjam" {{ 'selected' if status == 'dipinjam' else '' }}>Dipinjam</option>
+            <option value="kembali" {{ 'selected' if status == 'kembali' else '' }}>Kembali</option>
+        </select>
+    </form>
+</section>
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>ID</th><th>Anggota</th><th>Judul Buku</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+        {% if not loans %}<tr><td colspan="7" class="empty">Tidak ada transaksi untuk filter ini.</td></tr>{% endif %}
+        {% for loan in loans %}
+            <tr>
+                <td class="mono">#{{ loan.id_pinjam }}</td>
+                <td>{{ loan.nama }}</td>
+                <td class="book-title">{{ loan.judul }}</td>
+                <td>{{ loan.tgl_pinjam }}</td>
+                <td>{{ loan.tgl_kembali or '—' }}</td>
+                <td>
+                    {% if loan.status == 'kembali' %}<span class="badge badge-green">Kembali</span>
+                    {% elif loan.hari_terlambat > 0 %}<span class="badge badge-red">Terlambat {{ loan.hari_terlambat }} hari</span>
+                    {% else %}<span class="badge badge-amber">Dipinjam</span>{% endif %}
+                </td>
+                <td class="actions">
+                    {% if loan.status == 'dipinjam' %}
+                    <form method="post" action="{{ url_for('peminjaman.kembalikan', id_pinjam=loan.id_pinjam) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="button button-small button-primary" type="submit">Kembalikan</button>
+                    </form>
+                    {% endif %}
+                    <form method="post" action="{{ url_for('peminjaman.hapus', id_pinjam=loan.id_pinjam) }}" onsubmit="return confirm('Hapus transaksi ini?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="button button-small button-danger" type="submit">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

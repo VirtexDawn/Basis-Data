@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set title = "Daftar Buku" %}
+{% block content %}
+<section class="toolbar">
+    <form class="search-form" method="get">
+        <label class="sr-only" for="q">Cari judul atau pengarang</label>
+        <input id="q" name="q" value="{{ query }}" placeholder="Cari judul atau pengarang">
+        <button class="button button-muted" type="submit">Cari</button>
+    </form>
+    <a class="button button-primary" href="{{ url_for('buku.tambah') }}">+ Tambah Buku</a>
+</section>
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>ID</th><th>Judul</th><th>Pengarang</th><th>Penerbit</th><th>Tahun</th><th>Stok</th><th>Aksi</th></tr></thead>
+        <tbody>
+        {% if not books %}<tr><td class="empty" colspan="7">Data buku tidak ditemukan.</td></tr>{% endif %}
+        {% for book in books %}
+            <tr>
+                <td class="mono">{{ book.id_buku }}</td>
+                <td class="book-title">{{ book.judul }}</td>
+                <td>{{ book.pengarang }}</td>
+                <td>{{ book.penerbit or '—' }}</td>
+                <td>{{ book.tahun_terbit or '—' }}</td>
+                <td><span class="stock {{ 'stock-empty' if book.stok == 0 else '' }}">{{ book.stok }}</span></td>
+                <td class="actions">
+                    <a class="button button-small button-muted" href="{{ url_for('buku.edit', id_buku=book.id_buku) }}">Edit</a>
+                    <form method="post" action="{{ url_for('buku.hapus', id_buku=book.id_buku) }}" onsubmit="return confirm('Hapus buku ini?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="button button-small button-danger" type="submit">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

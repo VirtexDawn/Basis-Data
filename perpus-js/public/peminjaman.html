@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Peminjaman · Perpustakaan</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav-wrap">
+        <a class="brand" href="/">Perpustakaan<span>Data</span></a>
+        <nav aria-label="Navigasi utama">
+            <a href="/">Buku</a>
+            <a class="active" href="/peminjaman.html">Peminjaman</a>
+        </nav>
+    </div>
+</header>
+<main class="container page">
+    <div class="page-heading">
+        <div><p class="eyebrow">SISTEM INFORMASI PERPUSTAKAAN · NODE.JS API</p><h1>Data Peminjaman</h1></div>
+    </div>
+    <div id="pesan" aria-live="polite"></div>
+    <section class="form-card compact-card">
+        <h2>Catat Peminjaman Baru</h2>
+        <form id="form-pinjam">
+            <div class="form-grid form-grid-loan">
+                <label>Anggota<select name="id_anggota" required></select></label>
+                <label>Buku<select name="id_buku" required></select></label>
+                <label>Tanggal Pinjam<input type="date" name="tgl_pinjam" required></label>
+                <div class="align-end"><button class="button button-primary" type="submit">Pinjam Buku</button></div>
+            </div>
+        </form>
+    </section>
+    <section class="section-heading">
+        <h2>Riwayat Transaksi</h2>
+        <label class="filter-form" for="filter-status">Status
+            <select id="filter-status">
+                <option value="">Semua</option>
+                <option value="dipinjam">Dipinjam</option>
+                <option value="kembali">Kembali</option>
+            </select>
+        </label>
+    </section>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>ID</th><th>Anggota</th><th>Judul Buku</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="daftar-peminjaman"><tr><td class="empty" colspan="7">Memuat data...</td></tr></tbody>
+        </table>
+    </div>
+</main>
+<footer class="site-footer"><div class="container">Materi CRUD · Node.js + Express · MariaDB</div></footer>
+<script type="module" src="/js/peminjaman.js"></script>
+</body>
+</html>
