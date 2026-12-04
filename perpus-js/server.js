@@ -9,9 +9,18 @@ import { initializeDatabaseIfMissing, pool } from "./src/db.js";
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+let databaseReady = false;
 
 app.use(express.json({ limit: "64kb" }));
 app.use(express.static(path.join(directory, "public")));
+app.use("/api", (_request, response, next) => {
+  if (!databaseReady) {
+    return response.status(503).json({
+      errors: ["Database belum siap. Periksa log aplikasi dan konfigurasi MariaDB."],
+    });
+  }
+  next();
+});
 app.use("/api/buku", bukuRouter);
 app.use("/api/anggota", anggotaRouter);
 app.use("/api/peminjaman", peminjamanRouter);
@@ -28,13 +37,16 @@ app.use((error, _request, response, _next) => {
 
 const port = Number(process.env.PORT || 3000);
 const host = process.env.HOST || "0.0.0.0";
-const server = app.listen(port, host);
-server.on("listening", () => {
+try {
+  await initializeDatabaseIfMissing();
+  databaseReady = true;
+} catch (error) {
+  console.error("Inisialisasi database otomatis gagal:", error.message);
+  console.error("Jalankan database/db_perpustakaan.sql melalui Adminer, lalu periksa izin user database.");
+}
+
+const server = app.listen(port, host, () => {
   console.log(`Perpus Node berjalan pada http://${host}:${port}`);
-  initializeDatabaseIfMissing().catch((error) => {
-    console.error("Inisialisasi database otomatis gagal:", error.message);
-    console.error("Jalankan database/db_perpustakaan.sql melalui Adminer, lalu periksa izin user database.");
-  });
 });
 
 function shutdown() {
