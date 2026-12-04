@@ -1,0 +1,98 @@
+```gitignore
+# ==========================================
+# 1. File Sensitif & Secret (SANGAT PENTING)
+# ==========================================
+.env
+.env.local
+.env.*.local
+*.env
+*.pem
+*.key
+
+# ==========================================
+# 2. Python / Flask (perpus-flask/)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Python Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing & Packaging
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# ==========================================
+# 3. Node.js / JavaScript (perpus-js/)
+# ==========================================
+node_modules/
+jspm_packages/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.eslintcache
+
+# ==========================================
+# 4. PHP / Composer (perpus-php/)
+# ==========================================
+vendor/
+.phpunit.result.cache
+composer.phar
+
+# ==========================================
+# 5. Database Lokal & File Log
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# ==========================================
+# 6. IDE & Text Editor
+# ==========================================
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.code-workspace
+
+# JetBrains (PyCharm, PhpStorm, WebStorm)
+.idea/
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+# ==========================================
+# 7. File Trash/Cache Sistem Operasi
+# ==========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+```
